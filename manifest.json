@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Tweet Screenshot Copier",
+  "version": "1.0",
+  "description": "Adds a button to copy tweet as image",
+  "permissions": ["clipboardWrite", "activeTab", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*.svg"],
+      "matches": ["*://x.com/*", "*://twitter.com/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://x.com/*", "*://twitter.com/*"],
+      "js": ["content.js"],
+      "css": ["style.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
