@@ -55,18 +55,23 @@ function addCopyButton(tweet) {
       img.src = dataUrl;
       await new Promise(res => img.onload = res);
 
-      const dpr = window.devicePixelRatio || 1;
+      // const dpr = window.devicePixelRatio || 1;
+
+      // scale rect by dpr to match
+      const scaleX = img.naturalWidth / window.innerWidth;
+      const scaleY = img.naturalHeight / window.innerHeight;
+
       const canvas = document.createElement("canvas");
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
+      canvas.width = rect.width * scaleX;
+      canvas.height = rect.height * scaleY;
 
       const ctx = canvas.getContext("2d");
       ctx.drawImage(
         img,
-        rect.left * dpr, rect.top * dpr,
-        rect.width * dpr, rect.height * dpr,
+        rect.left * scaleX, rect.top * scaleY,
+        rect.width * scaleX, rect.height * scaleY,
         0, 0,
-        rect.width * dpr, rect.height * dpr
+        rect.width * scaleX, rect.height * scaleY
       );
 
       canvas.toBlob(async (blob) => {
